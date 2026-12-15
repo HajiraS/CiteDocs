@@ -15,14 +15,14 @@ Documentation assistants fail in two ways: they invent answers, and they give an
 
 ## Status
 
-| Area | State |
-|---|---|
-| Config, ingestion, retrieval | Done |
-| LLM layer and API (`/ask`, `/summarize`, `/sources`, `/health`) | Done |
-| Offline test suite and linting | Done |
-| Evaluation harness | Done; results depend on the docs you ingest (see [Evaluation](#evaluation)) |
-| Dockerfile and Docker Compose | Planned |
-| CI/CD, CodeQL, Dependabot | Planned |
+| Area                                                            | State                                                                       |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Config, ingestion, retrieval                                    | Done                                                                        |
+| LLM layer and API (`/ask`, `/summarize`, `/sources`, `/health`) | Done                                                                        |
+| Offline test suite and linting                                  | Done                                                                        |
+| Evaluation harness                                              | Done; results depend on the docs you ingest (see [Evaluation](#evaluation)) |
+| Dockerfile and Docker Compose                                   | Planned                                                                     |
+| CI/CD, CodeQL, Dependabot                                       | Planned                                                                     |
 
 ## Architecture
 
@@ -81,18 +81,25 @@ Edit `.env` and set `GROQ_API_KEY` and `GROQ_MODEL`. `.env` is git-ignored. Neve
    source_url: https://docs.example.com/dhcp/failover
    title: "Configuring DHCP Failover"
    ---
+
    Page text starts here...
    ```
 
    Quote any title that contains a colon, or the YAML parser will reject it.
 
-2. Build the index:
+2. Check the files. This reports every problem at once (missing front matter, bad or duplicate URLs, empty or very short pages, pasted HTML) and builds nothing:
+
+   ```bash
+   python -m app.ingest --validate
+   ```
+
+3. Build the index:
 
    ```bash
    python -m app.ingest
    ```
 
-   The command prints chunks per document and the total. Re-run it whenever the files change. The index records which embedding model built it, and the service refuses to load an index built with a different one.
+   The command validates first, then prints chunks per document and the total, and lists pages worth a manual look (a single chunk, or far more chunks than the rest). Re-run it whenever the files change. The index records which embedding model built it, and the service refuses to load an index built with a different one.
 
 Use public documentation you are allowed to copy. Check the publisher's terms before committing page text to a public repository.
 
@@ -117,7 +124,13 @@ Response shape:
 ```json
 {
   "answer": "<text, or the I-don't-know message>",
-  "citations": [{"title": "<page title>", "source_url": "<page url>", "snippet": "<up to ~300 chars>"}],
+  "citations": [
+    {
+      "title": "<page title>",
+      "source_url": "<page url>",
+      "snippet": "<up to ~300 chars>"
+    }
+  ],
   "confidence": 0.0,
   "answered": true
 }
@@ -142,34 +155,39 @@ curl -s localhost:8000/sources   # indexed documents with chunk counts
 curl -s localhost:8000/health    # {"status": "ok" | "degraded", "index_loaded": bool, "chunks": int}
 ```
 
+### Rate limiting and proxies
+
+The limiter is in memory, per process, and keyed on the client address. Directly exposed, that is the caller's IP. Behind Docker networking or a reverse proxy it is the proxy's IP, so all users would share one bucket. Set `TRUST_PROXY_HEADERS=true` only when exactly one trusted proxy sits in front and sets `X-Forwarded-For`; the service then uses the last entry of that header, since earlier entries can be forged by the client. With the default (`false`) the header is ignored. Running several worker processes gives each its own counter.
+
 ### Errors
 
-| Status | When |
-|---|---|
+| Status                     | When                                                                                          |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
 | 200 with `answered: false` | Nothing in the docs matches well enough, or the model's output stayed invalid after one retry |
-| 422 | Empty question, only whitespace or control characters, or longer than `MAX_QUESTION_LENGTH` |
-| 429 | Rate limit exceeded; includes a `Retry-After` header |
-| 503 | Index not loaded, Groq not configured, or Groq unavailable after retries |
+| 422                        | Empty question, only whitespace or control characters, or longer than `MAX_QUESTION_LENGTH`   |
+| 429                        | Rate limit exceeded; includes a `Retry-After` header                                          |
+| 503                        | Index not loaded, Groq not configured, or Groq unavailable after retries                      |
 
 ## Configuration
 
 All settings are environment variables (or entries in `.env`).
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `GROQ_API_KEY` | none | Groq API key (required for answers) |
-| `GROQ_MODEL` | none | Groq chat model ID (required for answers) |
-| `TOP_K` | 4 | Chunks retrieved per question |
-| `SIMILARITY_THRESHOLD` | 0.30 | Minimum best similarity to call the LLM |
-| `CHUNK_TOKENS` | 500 | Chunk size, in embedding-model tokens |
-| `CHUNK_OVERLAP` | 50 | Tokens shared by neighbouring chunks |
-| `MAX_QUESTION_LENGTH` | 500 | Longest accepted question or topic, in characters |
-| `RATE_LIMIT_PER_MINUTE` | 20 | Requests per minute per client IP on `/ask` and `/summarize` |
-| `LLM_TIMEOUT_SECONDS` | 20 | Per-request timeout for Groq |
-| `LLM_MAX_RETRIES` | 3 | Retries with backoff on timeouts, 429s and 5xx errors |
-| `DOCS_DIR` | `data/docs` | Where ingestion reads pages from |
-| `INDEX_DIR` | `index` | Where the index is written and loaded from |
-| `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Local embedding model |
+| Variable                | Default                                  | Purpose                                                                                                          |
+| ----------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `GROQ_API_KEY`          | none                                     | Groq API key (required for answers)                                                                              |
+| `GROQ_MODEL`            | none                                     | Groq chat model ID (required for answers)                                                                        |
+| `TOP_K`                 | 4                                        | Chunks retrieved per question                                                                                    |
+| `SIMILARITY_THRESHOLD`  | 0.30                                     | Minimum best similarity to call the LLM                                                                          |
+| `CHUNK_TOKENS`          | 500                                      | Chunk size, in embedding-model tokens                                                                            |
+| `CHUNK_OVERLAP`         | 50                                       | Tokens shared by neighbouring chunks                                                                             |
+| `MAX_QUESTION_LENGTH`   | 500                                      | Longest accepted question or topic, in characters                                                                |
+| `RATE_LIMIT_PER_MINUTE` | 20                                       | Requests per minute per client IP on `/ask` and `/summarize`                                                     |
+| `TRUST_PROXY_HEADERS`   | false                                    | Use the last `X-Forwarded-For` entry as the client address. Enable only behind exactly one trusted reverse proxy |
+| `LLM_TIMEOUT_SECONDS`   | 20                                       | Per-request timeout for Groq                                                                                     |
+| `LLM_MAX_RETRIES`       | 3                                        | Retries with backoff on timeouts, 429s and 5xx errors                                                            |
+| `DOCS_DIR`              | `data/docs`                              | Where ingestion reads pages from                                                                                 |
+| `INDEX_DIR`             | `index`                                  | Where the index is written and loaded from                                                                       |
+| `EMBEDDING_MODEL`       | `sentence-transformers/all-MiniLM-L6-v2` | Local embedding model                                                                                            |
 
 ## Tests
 
@@ -186,6 +204,8 @@ Code that needs a model download or a live network call (the real embedding mode
 
 `eval/questions.jsonl` holds the labelled questions, one JSON object per line: answerable questions carry the `expected_source_url` of the single page that answers them, and unanswerable questions have `null`.
 
+Writing the questions: see [eval/WRITING_QUESTIONS.md](eval/WRITING_QUESTIONS.md). `python -m eval.scaffold` writes a worksheet (git-ignored) with each page's exact URL, and `python -m eval.scaffold --grep <term>` checks that a "near miss" question really is not answered anywhere.
+
 ```bash
 python -m eval.run --check     # validate the questions against data/docs (no model or key)
 python -m eval.run --no-llm    # retrieval only, no Groq key needed
@@ -193,3 +213,6 @@ python -m eval.run --delay 2   # full run; --delay spaces out Groq calls for fre
 python -m eval.run --help      # threshold and chunk-size sweeps and other options
 ```
 
+## Credits
+
+Documentation excerpts © The Kubernetes Authors, licensed CC BY 4.0, from https://kubernetes.io/docs/. Copied from the live site; formatting changed.
