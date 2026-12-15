@@ -29,6 +29,22 @@ from app.retriever import Retriever, SentenceTransformerEmbedder
 logger = logging.getLogger(__name__)
 
 
+def client_key(request: Request, trust_proxy_headers: bool) -> str:
+    """Identify the caller for rate limiting.
+
+    By default this is the direct peer address. Behind a reverse proxy that is the proxy's
+    address, so every user would share one bucket; set TRUST_PROXY_HEADERS=true to use the
+    X-Forwarded-For header instead. The *last* entry is used because it is the one appended by
+    the nearest (trusted) proxy; earlier entries are supplied by the client and can be forged.
+    """
+    if trust_proxy_headers:
+        entries = [e.strip() for e in request.headers.get("x-forwarded-for", "").split(",")]
+        entries = [e for e in entries if e]
+        if entries:
+            return entries[-1]
+    return request.client.host if request.client else "unknown"
+
+
 def create_app(
     settings: Settings | None = None,
     retriever: Retriever | None = None,
@@ -59,7 +75,7 @@ def create_app(
                 logger.warning("LLM not configured: %s", exc)
         yield
 
-    app = FastAPI(title="Documentation Knowledge Assistant", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="CiteDocs", version="1.0.0", lifespan=lifespan)
     app.state.retriever = retriever
     app.state.llm = llm_client
     app.state.limiter = limiter or RateLimiter(settings.rate_limit_per_minute)
@@ -84,7 +100,7 @@ def create_app(
         return Generator(client)
 
     def enforce_rate_limit(request: Request) -> None:
-        client = request.client.host if request.client else "unknown"
+        client = client_key(request, settings.trust_proxy_headers)
         wait = request.app.state.limiter.check(client)
         if wait > 0:
             raise HTTPException(

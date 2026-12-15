@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     # Input limits and rate limiting
     max_question_length: int = Field(500, ge=1)
     rate_limit_per_minute: int = Field(20, ge=1)
+    # Only enable behind exactly one trusted reverse proxy that sets X-Forwarded-For.
+    # When off (the default) the header is ignored, because clients can forge it.
+    trust_proxy_headers: bool = False
 
     # LLM call behaviour
     llm_timeout_seconds: float = Field(20.0, gt=0)

@@ -33,6 +33,8 @@ from eval.harness import (
 )
 
 DEFAULT_QUESTIONS = Path("eval/questions.jsonl")
+MIN_ANSWERABLE = 20
+MIN_UNANSWERABLE = 10
 DEFAULT_OUTPUT = Path("eval/results.json")
 
 
@@ -114,10 +116,10 @@ def parse_args(argv: list[str] | None, settings: Settings) -> argparse.Namespace
 def _describe_questions(questions: list[EvalQuestion]) -> tuple[int, int]:
     answerable = sum(1 for q in questions if q.answerable)
     unanswerable = len(questions) - answerable
-    if (answerable, unanswerable) != (15, 5):
+    if answerable < MIN_ANSWERABLE or unanswerable < MIN_UNANSWERABLE:
         print(
             f"Note: {answerable} answerable and {unanswerable} unanswerable questions "
-            "(the project spec calls for 15 and 5)."
+            f"(the plan calls for at least {MIN_ANSWERABLE} and {MIN_UNANSWERABLE})."
         )
     return answerable, unanswerable
 

@@ -203,3 +203,50 @@ def test_startup_without_an_index_still_serves_health(
     empty = settings.model_copy(update={"index_dir": tmp_path / "no-index"})
     with TestClient(create_app(empty)) as client:
         assert client.get("/health").json()["status"] == "degraded"
+
+
+# --- Rate limiting behind a proxy ---
+
+
+def _xff(client: TestClient, forwarded: str):
+    return client.post(
+        "/ask", json={"question": OFF_TOPIC_QUESTION}, headers={"X-Forwarded-For": forwarded}
+    ).status_code
+
+
+def test_forwarded_header_is_ignored_by_default(settings: Settings, retriever: Retriever):
+    # A client must not be able to dodge the limit by forging X-Forwarded-For.
+    assert settings.trust_proxy_headers is False
+    client = make_client(settings, retriever, FakeLLM(), RateLimiter(limit=1))
+    assert [_xff(client, "1.1.1.1"), _xff(client, "2.2.2.2")] == [200, 429]
+
+
+def test_trusted_proxy_header_gives_each_forwarded_client_its_own_bucket(
+    settings: Settings, retriever: Retriever
+):
+    trusted = settings.model_copy(update={"trust_proxy_headers": True})
+    client = make_client(trusted, retriever, FakeLLM(), RateLimiter(limit=1))
+    assert [_xff(client, "1.1.1.1"), _xff(client, "2.2.2.2"), _xff(client, "1.1.1.1")] == [
+        200,
+        200,
+        429,
+    ]
+
+
+def test_trusted_proxy_uses_the_last_forwarded_entry(settings: Settings, retriever: Retriever):
+    # Earlier entries are client-supplied; only the proxy's own (last) entry is believed.
+    trusted = settings.model_copy(update={"trust_proxy_headers": True})
+    client = make_client(trusted, retriever, FakeLLM(), RateLimiter(limit=1))
+    assert [_xff(client, "9.9.9.9, 3.3.3.3"), _xff(client, "8.8.8.8, 3.3.3.3")] == [200, 429]
+
+
+def test_trusted_proxy_without_the_header_falls_back_to_the_peer(
+    settings: Settings, retriever: Retriever
+):
+    trusted = settings.model_copy(update={"trust_proxy_headers": True})
+    client = make_client(trusted, retriever, FakeLLM(), RateLimiter(limit=1))
+    assert [ask(client, OFF_TOPIC_QUESTION).status_code for _ in range(2)] == [200, 429]
+
+
+def test_openapi_title_is_the_project_name(settings: Settings):
+    assert make_client(settings, None).get("/openapi.json").json()["info"]["title"] == "CiteDocs"

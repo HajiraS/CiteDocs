@@ -356,7 +356,7 @@ def test_run_check_validates_against_the_documents(
     assert run_check(cli_args(settings, tmp_path, "--check")) == 0
     printed = capsys.readouterr().out
     assert "OK: 3 questions (2 answerable, 1 unanswerable)" in printed
-    assert "project spec calls for 15 and 5" in printed
+    assert "plan calls for at least 20 and 10" in printed
 
     line = {"id": "a1", "question": "Q", "expected_source_url": "https://nope.example/x"}
     write_lines(tmp_path / "q.jsonl", json.dumps(line))

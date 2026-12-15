@@ -160,14 +160,33 @@ def build_index(
     return meta
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    # Imported here because app.validate imports this module.
+    from app.validate import flag_chunk_counts, format_report, validate_documents
+
     settings = get_settings()
     parser = argparse.ArgumentParser(description="Build the FAISS index from local docs.")
     parser.add_argument("--docs-dir", type=Path, default=settings.docs_dir)
     parser.add_argument("--index-dir", type=Path, default=settings.index_dir)
-    args = parser.parse_args()
+    parser.add_argument(
+        "--validate",
+        action="store_true",
+        help="only check the docs and report every problem; build nothing",
+    )
+    args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    try:
+        report = validate_documents(args.docs_dir)
+    except FileNotFoundError as exc:
+        print(exc)
+        return 1
+    print(format_report(report))
+    if not report.ok or not report.documents:
+        return 1
+    if args.validate:
+        return 0
+
     embedder = SentenceTransformerEmbedder(settings.embedding_model)
     meta = build_index(
         args.docs_dir, args.index_dir, embedder, settings.chunk_tokens, settings.chunk_overlap
@@ -175,7 +194,13 @@ def main() -> None:
     for item in meta["per_document"]:
         print(f"{item['chunks']:>4} chunks  {item['title']}")
     print(f"Indexed {meta['chunks']} chunks from {meta['documents']} documents -> {args.index_dir}")
+    flags = flag_chunk_counts(meta["per_document"])
+    if flags:
+        print("\nWorth a manual look:")
+        for flag in flags:
+            print(f"  - {flag}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
