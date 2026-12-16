@@ -1,0 +1,30 @@
+{"id": "a01", "question": "What is the maximum amount of data I can keep in a ConfigMap, and what should I consider if my settings are bigger than that?", "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/configmap/"}
+{"id": "a02", "question": "How do I make a CronJob skip a run if it could not start within a set number of seconds after its scheduled time?", "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"}
+{"id": "a03", "question": "What are the ways other applications can communicate with the Pods of a DaemonSet?", "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/"}
+{"id": "a04", "question": "How many old ReplicaSets does a Deployment keep for rollbacks by default, and which field changes that?", "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"}
+{"id": "a05", "question": "If I do not set a dnsPolicy on a Pod, which policy applies and how does it treat lookups for names outside the cluster domain?", "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"}
+{"id": "a06", "question": "Can I leave out the path type on an Ingress path, and which matching types are available?", "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"}
+{"id": "a07", "question": "How many Pod failures does a Job tolerate by default before it is marked as failed?", "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"}
+{"id": "a08", "question": "What are the length and character rules for a label value, and is an empty value allowed?", "expected_source_url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"}
+{"id": "a09", "question": "After how many failed checks in a row is a probe considered failed by default, and what is the default timeout?", "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"}
+{"id": "a10", "question": "What happens if I write 400m as a memory request instead of 400Mi?", "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"}
+{"id": "a11", "question": "What risk comes from naming a namespace after a public top-level domain, and what naming rule must namespace names follow?", "expected_source_url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"}
+{"id": "a12", "question": "How do I block all incoming traffic to every Pod in a namespace by default without affecting outgoing traffic?", "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"}
+{"id": "a13", "question": "Which reclaim policies can a PersistentVolume have, and what does a dynamically provisioned volume get by default?", "expected_source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"}
+{"id": "a14", "question": "What does the CrashLoopBackOff status mean, and when does the restart delay get reset?", "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"}
+{"id": "a15", "question": "Which fields of a Pod that is already running can be changed in place?", "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/pods/"}
+{"id": "a16", "question": "How can I write a Secret manifest with plain-text values instead of base64-encoded ones?", "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/secret/"}
+{"id": "a17", "question": "How can a Pod in one namespace be allowed to list Jobs in a different namespace through its service account?", "expected_source_url": "https://kubernetes.io/docs/concepts/security/service-accounts/"}
+{"id": "a18", "question": "Which port range does Kubernetes use by default when it allocates a port for a NodePort Service?", "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/service/"}
+{"id": "a19", "question": "How can PVCs be removed automatically when a StatefulSet is deleted or scaled down, and what has to be enabled first?", "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"}
+{"id": "a20", "question": "When is the data in an emptyDir volume deleted?", "expected_source_url": "https://kubernetes.io/docs/concepts/storage/volumes/"}
+{"id": "u01", "question": "What is the capital city of Australia?", "expected_source_url": null}
+{"id": "u02", "question": "How do I bake a loaf of sourdough bread at home?", "expected_source_url": null}
+{"id": "u03", "question": "Which country won the football World Cup in 2022?", "expected_source_url": null}
+{"id": "u04", "question": "What was the company's closing share price yesterday?", "expected_source_url": null}
+{"id": "u05", "question": "What is the typical salary of a technical marketing engineer?", "expected_source_url": null}
+{"id": "n01", "question": "How do I configure a PodDisruptionBudget so at least two replicas stay available during a node drain?", "expected_source_url": null}
+{"id": "n02", "question": "How do I spread a Deployment's replicas evenly across availability zones using topology spread constraints?", "expected_source_url": null}
+{"id": "n03", "question": "How do I taint a node so that only Pods with a matching toleration can be scheduled onto it?", "expected_source_url": null}
+{"id": "n04", "question": "Which fields go in a ResourceQuota manifest to cap the total memory requested in a namespace at 8Gi?", "expected_source_url": null}
+{"id": "n05", "question": "How do I see the live CPU and memory use of my Pods with kubectl top?", "expected_source_url": null}
