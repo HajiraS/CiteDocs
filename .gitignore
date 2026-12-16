@@ -34,3 +34,4 @@ eval/results.json
 # Docker
 docker-compose.override.ymleval/worksheet_part*.md
 eval/drafts/
+.env
