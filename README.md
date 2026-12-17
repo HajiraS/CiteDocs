@@ -216,3 +216,7 @@ python -m eval.run --help      # threshold and chunk-size sweeps and other optio
 ## Credits
 
 Documentation excerpts © The Kubernetes Authors, licensed CC BY 4.0, from https://kubernetes.io/docs/. Copied from the live site; formatting changed.
+
+[![CI](https://github.com/HajiraS/CiteDocs/actions/workflows/ci.yml/badge.svg)](https://github.com/HajiraS/CiteDocs/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/HajiraS/CiteDocs/actions/workflows/codeql.yml/badge.svg)](https://github.com/HajiraS/CiteDocs/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
