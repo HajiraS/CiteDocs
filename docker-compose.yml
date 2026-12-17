@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    image: citedocs:latest
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/docs:/app/data/docs:ro
+      - citedocs-index:/app/index
+    restart: unless-stopped
+
+volumes:
+  citedocs-index:
