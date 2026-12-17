@@ -19,11 +19,11 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
     # Chunking, measured in embedding-model tokens
-    chunk_tokens: int = Field(500, ge=50)
-    chunk_overlap: int = Field(50, ge=0)
+    chunk_tokens: int = Field(160, ge=50)
+    chunk_overlap: int = Field(40, ge=0)
 
     # Retrieval
-    top_k: int = Field(4, ge=1, le=20)
+    top_k: int = Field(8, ge=1, le=20)
     similarity_threshold: float = Field(0.30, ge=0.0, le=1.0)
 
     # Input limits and rate limiting
