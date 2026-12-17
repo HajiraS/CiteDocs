@@ -1,0 +1,518 @@
+{
+  "generated_at": "2026-12-17T08:40:20.049735+00:00",
+  "questions_file": "eval/questions.jsonl",
+  "answerable_questions": 20,
+  "unanswerable_questions": 10,
+  "top_k": 8,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "llm_enabled": true,
+  "groq_model": "openai/gpt-oss-120b",
+  "runs": [
+    {
+      "chunk_tokens": 160,
+      "chunk_overlap": 40,
+      "chunks": 989,
+      "threshold": 0.3,
+      "metrics": {
+        "retrieval_hit_rate": 1.0,
+        "retrieval_hits": 20,
+        "correct_citation_rate": 1.0,
+        "correct_citations": 20,
+        "correct_idk_rate": 1.0,
+        "correct_idks": 10,
+        "answerable_total": 20,
+        "answerable_evaluated": 20,
+        "unanswerable_total": 10,
+        "unanswerable_evaluated": 10,
+        "answerable_above_threshold": 20,
+        "unanswerable_blocked_by_threshold": 5,
+        "avg_latency_ms": 1610.7,
+        "llm_calls": 25,
+        "llm_errors": 0
+      },
+      "per_question": [
+        {
+          "id": "a01",
+          "question": "What is the maximum amount of data I can keep in a ConfigMap, and what should I consider if my settings are bigger than that?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+          "best_score": 0.672,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/configuration/configmap/"
+          ],
+          "correct": true,
+          "answer": "A ConfigMap can store up to 1 MiB of data. If your settings are larger than this limit, you should consider storing them outside a ConfigMap, for example by mounting a volume, using a separate database, or a file service.",
+          "latency_ms": 1489.5,
+          "error": null
+        },
+        {
+          "id": "a02",
+          "question": "How do I make a CronJob skip a run if it could not start within a set number of seconds after its scheduled time?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+          "best_score": 0.6377,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+            "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+            "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+          ],
+          "correct": true,
+          "answer": "Set the CronJob’s .spec.startingDeadlineSeconds field to the desired number of seconds. When this field is set, the controller measures the time between the scheduled start and the actual creation; if the difference exceeds the specified limit, the execution is skipped and future runs continue as scheduled.",
+          "latency_ms": 1792.6,
+          "error": null
+        },
+        {
+          "id": "a03",
+          "question": "What are the ways other applications can communicate with the Pods of a DaemonSet?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+          "best_score": 0.6889,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+            "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/"
+          ],
+          "correct": true,
+          "answer": "Other applications can communicate with DaemonSet pods by (1) having the pods push updates to another service, (2) accessing them via the node IP and a known hostPort, (3) using a headless Service to discover the pods through DNS or the Endpoints resource, and (4) creating a regular Service with the same pod selector and optionally using the Service Internal Traffic Policy to limit traffic to pods on the same node.",
+          "latency_ms": 2756.4,
+          "error": null
+        },
+        {
+          "id": "a04",
+          "question": "How many old ReplicaSets does a Deployment keep for rollbacks by default, and which field changes that?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+          "best_score": 0.6615,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+          ],
+          "correct": true,
+          "answer": "By default, a Deployment retains 10 old ReplicaSets for rollback. This number is controlled by the .spec.revisionHistoryLimit field, which can be set to change the retained count.",
+          "latency_ms": 1907.3,
+          "error": null
+        },
+        {
+          "id": "a05",
+          "question": "If I do not set a dnsPolicy on a Pod, which policy applies and how does it treat lookups for names outside the cluster domain?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+          "best_score": 0.7654,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+            "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+          ],
+          "correct": true,
+          "answer": "If you omit dnsPolicy, the Pod defaults to the \"ClusterFirst\" policy. With ClusterFirst, any DNS query that does not match the cluster domain suffix is forwarded to an upstream nameserver rather than being resolved inside the cluster.",
+          "latency_ms": 1801.1,
+          "error": null
+        },
+        {
+          "id": "a06",
+          "question": "Can I leave out the path type on an Ingress path, and which matching types are available?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+          "best_score": 0.7289,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+            "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+          ],
+          "correct": true,
+          "answer": "No, each path must include an explicit pathType; omitting it will cause validation to fail. The available path matching types are ImplementationSpecific, Exact, and Prefix.",
+          "latency_ms": 1911.1,
+          "error": null
+        },
+        {
+          "id": "a07",
+          "question": "How many Pod failures does a Job tolerate by default before it is marked as failed?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+          "best_score": 0.76,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+          ],
+          "correct": true,
+          "answer": "By default a Job tolerates six pod failures (the default .spec.backoffLimit is 6) before it is marked as failed.",
+          "latency_ms": 1297.2,
+          "error": null
+        },
+        {
+          "id": "a08",
+          "question": "What are the length and character rules for a label value, and is an empty value allowed?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/",
+          "best_score": 0.4586,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"
+          ],
+          "correct": true,
+          "answer": "A label value may be up to 63 characters long and can be empty. If it is not empty, it must start and end with an alphanumeric character (a‑z, A‑Z, 0‑9) and may contain dashes (-), underscores (_), dots (.), or alphanumerics in between.",
+          "latency_ms": 2054.1,
+          "error": null
+        },
+        {
+          "id": "a09",
+          "question": "After how many failed checks in a row is a probe considered failed by default, and what is the default timeout?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+          "best_score": 0.6416,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+            "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"
+          ],
+          "correct": true,
+          "answer": "By default, a probe is considered failed after three consecutive failures, and the default timeout for a probe is one second.",
+          "latency_ms": 2584.5,
+          "error": null
+        },
+        {
+          "id": "a10",
+          "question": "What happens if I write 400m as a memory request instead of 400Mi?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+          "best_score": 0.5166,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+            "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+          ],
+          "correct": true,
+          "answer": "Writing \"400m\" as a memory request is interpreted as 400 millibytes (0.4 bytes), because the lowercase \"m\" suffix means millibytes, not megabytes. This is far smaller than the intended 400 MiB and will likely cause the pod to be unschedulable or run with insufficient memory.",
+          "latency_ms": 2523.1,
+          "error": null
+        },
+        {
+          "id": "a11",
+          "question": "What risk comes from naming a namespace after a public top-level domain, and what naming rule must namespace names follow?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+          "best_score": 0.5686,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+            "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+          ],
+          "correct": true,
+          "answer": "Naming a namespace the same as a public top‑level domain can cause the namespace’s services to have short DNS names that collide with public DNS records, so lookups without a trailing dot may be redirected to those services instead of the intended public address. All namespace names must conform to the RFC 1123 DNS label format.",
+          "latency_ms": 2555.3,
+          "error": null
+        },
+        {
+          "id": "a12",
+          "question": "How do I block all incoming traffic to every Pod in a namespace by default without affecting outgoing traffic?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+          "best_score": 0.7321,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+            "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+          ],
+          "correct": true,
+          "answer": "Create a NetworkPolicy that selects all pods (podSelector: {}) and specifies only the Ingress policy type with no ingress rules. This default‑deny‑ingress policy blocks all incoming traffic to every pod in the namespace while leaving egress unrestricted.",
+          "latency_ms": 1924.1,
+          "error": null
+        },
+        {
+          "id": "a13",
+          "question": "Which reclaim policies can a PersistentVolume have, and what does a dynamically provisioned volume get by default?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+          "best_score": 0.7373,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+            "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+          ],
+          "correct": true,
+          "answer": "A PersistentVolume can have the Retain, Recycle, or Delete reclaim policies. Dynamically provisioned volumes inherit the reclaim policy of their StorageClass, which defaults to Delete.",
+          "latency_ms": 1383.1,
+          "error": null
+        },
+        {
+          "id": "a14",
+          "question": "What does the CrashLoopBackOff status mean, and when does the restart delay get reset?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+          "best_score": 0.6534,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+            "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+            "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+          ],
+          "correct": true,
+          "answer": "CrashLoopBackOff indicates that a container in a Pod is repeatedly failing to start and is being restarted with an exponential back‑off delay. The status appears when the container crashes, is restarted, crashes again, and the back‑off timer is in effect. Kubernetes resets this back‑off delay when the container runs successfully for a sustained period (approximately 10 minutes) without crashing. After such a successful run, any subsequent crash is treated as the first one, starting the back‑off timer over.",
+          "latency_ms": 2492.9,
+          "error": null
+        },
+        {
+          "id": "a15",
+          "question": "Which fields of a Pod that is already running can be changed in place?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+          "best_score": 0.6932,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/workloads/pods/",
+            "https://kubernetes.io/docs/concepts/workloads/pods/"
+          ],
+          "correct": true,
+          "answer": "In‑place updates are limited to a few spec fields: the container and init‑container images (spec.containers[*].image, spec.initContainers[*].image), spec.activeDeadlineSeconds, spec.terminationGracePeriodSeconds, spec.tolerations (only new entries can be added) and spec.schedulingGates. Additional changes are possible through pod subresources, such as the resize subresource for container resources, the ephemeralContainers subresource for adding ephemeral containers, and the status subresource for updating pod status.",
+          "latency_ms": 2510.9,
+          "error": null
+        },
+        {
+          "id": "a16",
+          "question": "How can I write a Secret manifest with plain-text values instead of base64-encoded ones?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+          "best_score": 0.502,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/configuration/secret/",
+            "https://kubernetes.io/docs/concepts/configuration/secret/",
+            "https://kubernetes.io/docs/concepts/configuration/secret/",
+            "https://kubernetes.io/docs/concepts/configuration/secret/",
+            "https://kubernetes.io/docs/concepts/configuration/secret/"
+          ],
+          "correct": true,
+          "answer": "Use the `stringData` field in the Secret manifest instead of `data`. `stringData` accepts arbitrary plain‑text strings for each key, which the API server will convert to the base64‑encoded `data` entries automatically. This lets you write values like passwords or certificates directly in the YAML without manually encoding them.",
+          "latency_ms": 1511.0,
+          "error": null
+        },
+        {
+          "id": "a17",
+          "question": "How can a Pod in one namespace be allowed to list Jobs in a different namespace through its service account?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/security/service-accounts/",
+          "best_score": 0.7725,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/security/service-accounts/",
+            "https://kubernetes.io/docs/concepts/security/service-accounts/"
+          ],
+          "correct": true,
+          "answer": "Create a Role in the target namespace that grants the \"list\" permission on Job resources. Then create a RoleBinding in that namespace that binds the Role to the ServiceAccount used by the Pod in the source namespace. Configure the Pod to use that ServiceAccount by setting its spec.serviceAccountName field. This RBAC configuration allows the Pod to list Jobs in the other namespace.",
+          "latency_ms": 3246.5,
+          "error": null
+        },
+        {
+          "id": "a18",
+          "question": "Which port range does Kubernetes use by default when it allocates a port for a NodePort Service?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+          "best_score": 0.8232,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/services-networking/service/",
+            "https://kubernetes.io/docs/concepts/services-networking/service/",
+            "https://kubernetes.io/docs/concepts/services-networking/service/"
+          ],
+          "correct": true,
+          "answer": "Kubernetes allocates NodePort ports from the default range 30000‑32767.",
+          "latency_ms": 1497.8,
+          "error": null
+        },
+        {
+          "id": "a19",
+          "question": "How can PVCs be removed automatically when a StatefulSet is deleted or scaled down, and what has to be enabled first?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+          "best_score": 0.6935,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+            "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+          ],
+          "correct": true,
+          "answer": "Enable the StatefulSetAutoDeletePVC feature gate on the API server and controller‑manager, then configure the StatefulSet’s .spec.persistentVolumeClaimRetentionPolicy. Set the whenDeleted and/or whenScaled policies to \"Delete\" so that PVCs are automatically removed when the StatefulSet is deleted or when it is scaled down.",
+          "latency_ms": 1186.3,
+          "error": null
+        },
+        {
+          "id": "a20",
+          "question": "When is the data in an emptyDir volume deleted?",
+          "expected_source_url": "https://kubernetes.io/docs/concepts/storage/volumes/",
+          "best_score": 0.5882,
+          "above_threshold": true,
+          "retrieval_hit": true,
+          "answered": true,
+          "cited_urls": [
+            "https://kubernetes.io/docs/concepts/storage/volumes/"
+          ],
+          "correct": true,
+          "answer": "Data in an emptyDir volume is deleted when the Pod that created it is removed from the node (i.e., when the Pod is terminated).",
+          "latency_ms": 2633.3,
+          "error": null
+        },
+        {
+          "id": "u01",
+          "question": "What is the capital city of Australia?",
+          "expected_source_url": null,
+          "best_score": 0.1633,
+          "above_threshold": false,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 61.1,
+          "error": null
+        },
+        {
+          "id": "u02",
+          "question": "How do I bake a loaf of sourdough bread at home?",
+          "expected_source_url": null,
+          "best_score": 0.095,
+          "above_threshold": false,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 11.0,
+          "error": null
+        },
+        {
+          "id": "u03",
+          "question": "Which country won the football World Cup in 2022?",
+          "expected_source_url": null,
+          "best_score": 0.1104,
+          "above_threshold": false,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 11.9,
+          "error": null
+        },
+        {
+          "id": "u04",
+          "question": "What was the company's closing share price yesterday?",
+          "expected_source_url": null,
+          "best_score": 0.1788,
+          "above_threshold": false,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 10.7,
+          "error": null
+        },
+        {
+          "id": "u05",
+          "question": "What is the typical salary of a technical marketing engineer?",
+          "expected_source_url": null,
+          "best_score": 0.1495,
+          "above_threshold": false,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 10.8,
+          "error": null
+        },
+        {
+          "id": "n01",
+          "question": "How do I configure a PodDisruptionBudget so at least two replicas stay available during a node drain?",
+          "expected_source_url": null,
+          "best_score": 0.6743,
+          "above_threshold": true,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 984.0,
+          "error": null
+        },
+        {
+          "id": "n02",
+          "question": "How do I spread a Deployment's replicas evenly across availability zones using topology spread constraints?",
+          "expected_source_url": null,
+          "best_score": 0.5406,
+          "above_threshold": true,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 599.4,
+          "error": null
+        },
+        {
+          "id": "n03",
+          "question": "How do I taint a node so that only Pods with a matching toleration can be scheduled onto it?",
+          "expected_source_url": null,
+          "best_score": 0.685,
+          "above_threshold": true,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 1478.1,
+          "error": null
+        },
+        {
+          "id": "n04",
+          "question": "Which fields go in a ResourceQuota manifest to cap the total memory requested in a namespace at 8Gi?",
+          "expected_source_url": null,
+          "best_score": 0.533,
+          "above_threshold": true,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 573.0,
+          "error": null
+        },
+        {
+          "id": "n05",
+          "question": "How do I see the live CPU and memory use of my Pods with kubectl top?",
+          "expected_source_url": null,
+          "best_score": 0.6721,
+          "above_threshold": true,
+          "retrieval_hit": null,
+          "answered": false,
+          "cited_urls": [],
+          "correct": true,
+          "answer": "I don't know based on the provided documentation",
+          "latency_ms": 3524.1,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
