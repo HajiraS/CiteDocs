@@ -275,6 +275,19 @@ How to read them:
 - The service answers from the documents you provide. If they are out of date, so are the answers.
 - Latency depends on Groq's free-tier limits and the model chosen.
 
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `command not found: python` (or `pytest`, `ruff`) | The virtual environment is not active in this terminal. Run `source .venv/bin/activate`. |
+| `invalid front matter (mapping values are not allowed here ...)` | A front-matter line is malformed. Check for a missing space after a colon, a hidden non-breaking space from copy and paste, or an unquoted title containing `:`. `head -5 file.md \| cat -vet` shows hidden characters. |
+| Ingest warns `CHUNK_TOKENS=... exceeds the embedding model's limit of 256 tokens` | The end of each chunk is not reflected in its embedding. Use `CHUNK_TOKENS=200` or smaller (the default is 160). |
+| `/health` says `"status": "degraded"` | The index has not been built (run `python -m app.ingest`) or `GROQ_API_KEY` / `GROQ_MODEL` are not set. |
+| Groq call fails with HTTP 404 | `GROQ_MODEL` is not available to your key. List the models your key can use with `python -c "import groq; print(*sorted(m.id for m in groq.Groq().models.list().data), sep='\n')"` after exporting `GROQ_API_KEY`. |
+| Groq call fails with `RateLimitError` | Free-tier limits are per model and per minute. Raise `--delay` (for example `--delay 20`) or pick a model with higher limits. Reasoning models spend extra output tokens, so prefer a plain chat model if you hit limits. |
+| `Cannot connect to the Docker daemon` | Docker Desktop is not running. Start it (`open -a Docker` on macOS) and wait until `docker info` works. |
+| `git push` is rejected with "fetch first" | The remote has commits you do not have. Run `git pull --rebase origin main`, then push again. Never force-push. |
+
 ## Credits
 
 Documentation excerpts in `data/docs/` are © The Kubernetes Authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from <https://kubernetes.io/docs/>. Copied from the live site; formatting changed.
